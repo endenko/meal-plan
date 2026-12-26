@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MealPlan — Kế hoạch bữa ăn tuần</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-emoji">🥗</span> <span>MealPlan</span></div>
+    <div class="topbar-stats" id="topbarStats"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="week">📅 Tuần này</button>
+    <button class="tab" data-view="stats">📊 Thống kê</button>
+    <button class="tab" data-view="add">➕ Thêm bữa</button>
+  </nav>
+
+  <main class="content">
+    <!-- Week view -->
+    <section class="view active" id="view-week">
+      <div class="week-nav">
+        <button id="btnPrevWeek" class="nav-btn">‹ Tuần trước</button>
+        <div class="week-range" id="weekRange"></div>
+        <button id="btnNextWeek" class="nav-btn">Tuần sau ›</button>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+
+    <!-- Stats view -->
+    <section class="view" id="view-stats">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="card">
+        <div class="card-head"><h2>📈 Tổng mục tiêu tuần</h2></div>
+        <div id="goalBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>📋 Danh sách bữa ăn đã hoàn thành</h2></div>
+        <div id="doneList"></div>
+      </div>
+    </section>
+
+    <!-- Add meal view -->
+    <section class="view" id="view-add">
+      <div class="card add-card">
+        <div class="card-head"><h2>➕ Thêm bữa ăn</h2></div>
+        <form id="mealForm" class="meal-form">
+          <label>Tên bữa ăn
+            <input id="fName" type="text" placeholder="Ví dụ: Salad cá hồi" required maxlength="120">
+          </label>
+          <div class="form-row">
+            <label>Ngày
+              <input id="fDate" type="date" required>
+            </label>
+            <label>Bữa
+              <select id="fSlot">
+                <option value="breakfast">🍳 Bữa sáng</option>
+                <option value="lunch">🍱 Bữa trưa</option>
+                <option value="dinner">🌙 Bữa tối</option>
+                <option value="snack">🍎 Bữa phụ</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row three">
+            <label>Calories
+              <input id="fCalories" type="number" min="0" max="3000" value="400" required>
+            </label>
+            <label>Protein (g)
+              <input id="fProtein" type="number" min="0" max="200" value="25" required>
+            </label>
+            <label>Carbs (g)
+              <input id="fCarbs" type="number" min="0" max="400" value="40" required>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary">💾 Lưu bữa ăn</button>
+        </form>
+        <div class="form-info">💡 Dữ liệu lưu ở localStorage — không cần máy chủ. Nhấn nút <strong>✓</strong> trên bữa để đánh dấu đã ăn.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">MealPlan · Kế hoạch ăn tuần — chỉ lưu trên máy bạn</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
